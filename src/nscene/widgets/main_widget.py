@@ -1,5 +1,6 @@
 """Core save dialog widget assembled from reusable controls."""
 
+import contextlib
 import dataclasses
 import json
 
@@ -280,6 +281,21 @@ class FormedNukeContextDialog:
     def show(self) -> None:
         """Show the managed dialog."""
         self._base_widget.show()
+
+    @contextlib.contextmanager
+    def hidden_for_host_prompts(self):
+        """Hide the dialog while Nuke runs an operation that may raise its own modal prompts.
+
+        Those prompts would otherwise be trapped behind this always-on-top dialog. The dialog is
+        restored if the operation raises; on success it stays hidden for the caller to finish.
+        """
+        was_visible = self._base_widget.isVisible()
+        self._base_widget.hide()
+        try:
+            yield
+        except BaseException:
+            self._base_widget.setVisible(was_visible)
+            raise
 
     def close(self) -> None:
         """Close the managed dialog."""

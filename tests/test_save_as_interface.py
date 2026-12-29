@@ -107,6 +107,33 @@ def test_clear_failure_does_not_save(qapp, monkeypatch, tmp_path, fake_nuke):
     assert fake_nuke.calls == []
 
 
+def test_dialog_hidden_while_nuke_prompts(qapp, monkeypatch, tmp_path, fake_nuke):
+    """Hide during clear and save, restore after a failed save, and save settings on success."""
+    interface = make_interface(monkeypatch, tmp_path)
+    widget = interface.base_widget
+    interface._base_widget.set_preview_path(str(tmp_path / "comp.nk"))
+    monkeypatch.setattr(QtWidgets.QMessageBox, "warning", lambda *_args: None)
+    visible = []
+    finished = []
+    widget.finished.connect(finished.append)
+
+    def fail_save(_path):
+        visible.append(widget.isVisible())
+        raise RuntimeError("cancelled")
+
+    fake_nuke.scriptClear = lambda: visible.append(widget.isVisible())
+    fake_nuke.scriptSaveAs = fail_save
+    assert not interface.clear_script_and_save_as()
+    assert widget.isVisible()
+    assert finished == []
+
+    fake_nuke.scriptSaveAs = lambda _path: visible.append(widget.isVisible())
+    assert interface.save()
+    assert not widget.isVisible()
+    assert visible == [False, False, False]
+    assert len(finished) == 1
+
+
 def test_paste_selected_script(qapp, monkeypatch, tmp_path, fake_nuke):
     """Paste the single selected Nuke script, rejecting non-script selections."""
     interface = make_interface(monkeypatch, tmp_path)

@@ -264,7 +264,8 @@ class NukeOpenInterface:
         import nuke
 
         try:
-            nuke.scriptOpen(file_path)
+            with self._form.hidden_for_host_prompts():
+                nuke.scriptOpen(file_path)
         except (OSError, RuntimeError) as error:
             QtWidgets.QMessageBox.warning(
                 self._base_widget,

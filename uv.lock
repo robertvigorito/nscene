@@ -993,13 +993,12 @@ dev = [
 
 [[package]]
 name = "nscene"
-version = "0.2.1"
+version = "0.2.3"
 source = { editable = "." }
 dependencies = [
     { name = "necessities" },
     { name = "pyside6" },
     { name = "qt-py" },
-    { name = "qtpy" },
 ]
 
 [package.dev-dependencies]
@@ -1024,7 +1023,6 @@ requires-dist = [
     { name = "necessities", editable = "../necessities" },
     { name = "pyside6", specifier = ">=6.10.1" },
     { name = "qt-py", specifier = ">=2.0.7" },
-    { name = "qtpy", specifier = ">=2.4.3" },
 ]
 
 [package.metadata.requires-dev]
@@ -1343,18 +1341,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/16/ad/cd4dbe883f891c8bb8c876eebca935275a5f204da7744a6b26c57fb666e7/qt_py-2.0.7.tar.gz", hash = "sha256:4d053c3bd64b7af5d35ece16c29962c5f0d3dbbf759c94d3fe3d5af68f09623b", size = 65935, upload-time = "2026-09-22T05:07:51.62Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f7/bc/23f3dff80819f495ad5c783ff55ff5d71f57b8c7294b37cb535190e3c602/qt_py-2.0.7-py3-none-any.whl", hash = "sha256:a17896d06dd00dfabe37706360a3f4ce06fa1759c1b3132f87e2f34d22471b85", size = 46963, upload-time = "2026-09-22T05:07:50.227Z" },
-]
-
-[[package]]
-name = "qtpy"
-version = "2.4.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/70/01/392eba83c8e47b946b929d7c46e0f04b35e9671f8bb6fc36b6f7945b4de8/qtpy-2.4.3.tar.gz", hash = "sha256:db744f7832e6d3da90568ba6ccbca3ee2b3b4a890c3d6fbbc63142f6e4cdf5bb", size = 66982, upload-time = "2025-02-11T15:09:25.759Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl", hash = "sha256:72095afe13673e017946cc258b8d5da43314197b741ed2890e563cf384b51aa1", size = 95045, upload-time = "2025-02-11T15:09:24.162Z" },
 ]
 
 [[package]]

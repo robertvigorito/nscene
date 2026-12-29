@@ -1,6 +1,6 @@
 [project]
 name = "nscene"
-version = "0.2.1"
+version = "0.2.3"
 description = "Nuke save as and open with path management."
 readme = "README.md"
 authors = [

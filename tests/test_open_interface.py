@@ -97,6 +97,30 @@ def test_open_rejects_invalid_script_and_reports_failure(qapp, monkeypatch, tmp_
     view.close()
 
 
+def test_open_hides_dialog_while_nuke_prompts(qapp, monkeypatch, tmp_path, fake_nuke):
+    """Hide the always-on-top dialog during scriptOpen and restore it when opening fails."""
+    view = make_open_interface(monkeypatch, tmp_path)
+    script = tmp_path / "comp.nk"
+    script.write_text("", encoding="utf-8")
+    visible_during_open = []
+    monkeypatch.setattr(QtWidgets.QMessageBox, "warning", lambda *_args: None)
+
+    def fail_open(_path):
+        visible_during_open.append(view._base_widget.isVisible())
+        raise RuntimeError("cancelled")
+
+    fake_nuke.scriptOpen = fail_open
+    view.show()
+    assert not view.open_script(str(script))
+    assert view._base_widget.isVisible()
+
+    fake_nuke.scriptOpen = lambda _path: visible_during_open.append(view._base_widget.isVisible())
+    assert view.open_script(str(script))
+    assert not view._base_widget.isVisible()
+    assert visible_during_open == [False, False]
+    view.close()
+
+
 def test_root_navigation_and_root_name(qapp, monkeypatch, tmp_path, fake_nuke):
     """Set browser root and assign selected script path to Nuke's Root name knob."""
     view = make_open_interface(monkeypatch, tmp_path)

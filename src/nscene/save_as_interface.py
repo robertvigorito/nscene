@@ -92,7 +92,8 @@ class NukeSaveAsInterface:
         try:
             import nuke
 
-            nuke.scriptSaveAs(preview_path)
+            with self._base_widget.hidden_for_host_prompts():
+                nuke.scriptSaveAs(preview_path)
         except (ImportError, OSError, RuntimeError) as error:
             QtWidgets.QMessageBox.warning(
                 self._base_widget.base_widget,
@@ -101,7 +102,8 @@ class NukeSaveAsInterface:
             )
             return False
 
-        self.close()
+        # accept() rather than close(): closing a hidden dialog skips the signals that save settings.
+        self.base_widget.accept()
         return True
 
     def clear_script_and_save_as(self) -> bool:
@@ -126,7 +128,8 @@ class NukeSaveAsInterface:
         try:
             import nuke
 
-            nuke.scriptClear()
+            with self._base_widget.hidden_for_host_prompts():
+                nuke.scriptClear()
         except (AttributeError, ImportError, OSError, RuntimeError, ValueError) as error:
             QtWidgets.QMessageBox.warning(
                 self._base_widget.base_widget,
@@ -135,6 +138,8 @@ class NukeSaveAsInterface:
             )
             return False
 
+        # Restore the dialog so a failed save leaves it available; save() hides it again.
+        self.show()
         return self.save()
 
     def paste_selected_script(self) -> bool:
